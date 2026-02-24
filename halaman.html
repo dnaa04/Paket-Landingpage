@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paket Landing Page | Diana Aprilia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#6366f1;
+    --secondary:#ec4899;
+    --accent:#22d3ee;
+
+    --bg1:#f5f7ff;
+    --bg2:#fdf4fa;
+
+    --card:rgba(255,255,255,.85);
+    --text:#1e293b;
+    --muted:#64748b;
+}
+
+body.dark{
+    --bg1:#0f172a;
+    --bg2:#020617;
+    --card:rgba(2,6,23,.75);
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    transition:.4s ease;
+}
+
+/* DARK MODE TOGGLE */
+.toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 14px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    z-index:100;
+}
+
+/* HERO */
+.hero{
+    padding:110px 20px 80px;
+    text-align:center;
+}.hero h1{
+    font-size:42px;
+    font-weight:700;
+    line-height:1.2;
+    color: var(--primary); /* ganti ini */
+}
+
+
+.hero p{
+    max-width:720px;
+    margin:18px auto 0;
+    font-size:18px;
+    color:var(--muted);
+}/* KONSULTASI BUTTON (SENADA BG) */
+.konsultasi-wrap{
+    margin-top:32px;
+    display:flex;
+    justify-content:center;
+}
+
+.btn-konsultasi{
+    display:inline-flex;
+    align-items:center;
+    padding:14px 42px;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.5px;
+    color:#fff;
+    text-decoration:none;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+    background-size:200% 200%;
+    box-shadow:0 18px 40px rgba(99,102,241,.35);
+    transition:.4s ease;
+    position:relative;
+    overflow:hidden;
+    animation:gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.btn-konsultasi:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 28px 60px rgba(236,72,153,.45);
+}
+
+
+/* CONTAINER */
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px 100px;
+}
+/* HERO ACTION BUTTONS */
+.konsultasi-wrap{
+    margin-top:34px;
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+/* KONSULTASI (PRIMARY) */
+.btn-konsultasi{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 42px;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.4px;
+    color:#fff;
+    text-decoration:none;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+    background-size:200% 200%;
+    box-shadow:0 18px 40px rgba(99,102,241,.35);
+    transition:.4s ease;
+    animation:gradientMove 6s ease infinite;
+}
+
+.btn-konsultasi:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 28px 60px rgba(236,72,153,.45);
+}
+/* PAKET BUTTON (SAMA DENGAN KONSULTASI) */
+.btn-paket{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 38px;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.4px;
+    color:#fff;
+    text-decoration:none;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+    background-size:200% 200%;
+    box-shadow:0 16px 36px rgba(99,102,241,.3);
+    transition:.4s ease;
+    animation:gradientMove 6s ease infinite;
+    opacity:.9; /* pembeda halus dari Konsultasi */
+}
+
+.btn-paket:hover{
+    transform:translateY(-4px) scale(1.05);
+    opacity:1;
+    box-shadow:0 26px 55px rgba(99,102,241,.45);
+}
+
+
+/* GRADIENT ANIMATION */
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* GRID */
+.packages{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+}
+
+/* CARD */
+.card{
+    background:var(--card);
+    backdrop-filter:blur(16px);
+    border-radius:22px;
+    padding:34px 32px;
+    box-shadow:0 25px 50px rgba(0,0,0,.08);
+    transition:.45s ease;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 40px 70px rgba(0,0,0,.12);
+}
+
+/* BEST SELLER */
+.best{
+    border:2px solid var(--secondary);
+    box-shadow:0 0 35px rgba(236,72,153,.35);
+}
+
+/* BADGE */
+.badge{
+    display:inline-block;
+    padding:6px 14px;
+    font-size:12px;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:#fff;
+    margin-bottom:14px;
+}
+
+/* TEXT */
+.card h3{
+    font-size:22px;
+    font-weight:600;
+}
+/* GLOBAL PRICE LIST STYLE */
+.price-box{
+    margin:18px 0 22px;
+    padding:16px 20px;
+    border-radius:18px;
+    background:rgba(255,255,255,.6);
+    backdrop-filter:blur(14px);
+    box-shadow:0 14px 32px rgba(0,0,0,.08);
+    text-align:center;
+    transition:.4s ease;
+}
+
+.card:hover .price-box{
+    transform:scale(1.04);
+    box-shadow:0 22px 45px rgba(99,102,241,.25);
+}
+
+body.dark .price-box{
+    background:rgba(2,6,23,.6);
+}
+
+.price-box .from{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+}
+
+.price{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:6px;
+    font-weight:700;
+}
+
+.price .currency{
+    font-size:18px;
+    color:var(--primary);
+}
+
+.price .amount{
+    font-size:36px;
+    line-height:1;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.price .range{
+    font-size:14px;
+    color:var(--muted);
+    padding-bottom:4px;
+}
+
+
+.card ul{
+    list-style:none;
+    margin-bottom:26px;
+}
+
+.card ul li{
+    font-size:14px;
+    margin-bottom:10px;
+    color:var(--muted);
+}
+
+/* BUTTON */
+.btn-group{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    flex:1;
+    padding:12px;
+    border-radius:14px;
+    border:none;
+    font-weight:500;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+/* PREVIEW */
+.preview{
+    background:#fff;
+    border:1.5px solid var(--primary);
+    color:var(--primary);
+}
+
+.preview:hover{
+    background:var(--primary);
+    color:#fff;
+}
+
+/* PESAN */
+.pesan{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:#fff;
+}
+
+.pesan:hover{
+    opacity:.9;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px 20px;
+    font-size:14px;
+    color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+    .packages{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .packages{
+        grid-template-columns:1fr;
+    }
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleDark()">🌙</button>
+
+<section class="hero" data-aos="fade-up">
+    <h1>Paket Landing Page Umkm Kuliner</h1>
+    <p>Desain modern, elegan, dan siap meningkatkan konversi bisnismu</p>
+<div class="konsultasi-wrap" data-aos="zoom-in" data-aos-delay="200">
+    <a href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20konsultasi"
+       target="_blank"
+       class="btn-konsultasi">
+        Konsultasi
+    </a>
+
+    <a href="#paket"
+       class="btn-paket">
+        Paket
+    </a>
+</div>
+
+</section>
+
+
+  <section class="container" id="paket">
+<div class="packages">
+
+<div class="card" data-aos="fade-up">
+    <span class="badge">Basic</span>
+    <h3>Paket Basic</h3>
+<div class="price-box">
+    <span class="from">Mulai dari</span>
+    <div class="price">
+        <span class="currency">Rp</span>
+        <span class="amount">150.000</span>
+        <span class="range">–250.000</span>
+    </div>
+</div>
+    <ul>
+        <li>✔ Headline</li>
+        <li>✔ Deskripsi Produk</li>
+        <li>✔ CTA WhatsApp</li>
+        <li>✔ Revisi 1x</li>
+    </ul>
+    <div class="btn-group">
+        <button class="btn preview" onclick="preview('https://Landingpage-paket-1-Diana.drvx.net')">Preview</button>
+        <button class="btn pesan" onclick="pesan()">Pesan</button>
+    </div>
+</div>
+
+<div class="card" data-aos="fade-up" data-aos-delay="100">
+    <span class="badge">Popular</span>
+    <h3>Paket Starter</h3>
+<div class="price-box">
+    <span class="from">Mulai dari</span>
+    <div class="price">
+        <span class="currency">Rp</span>
+        <span class="amount">250.000</span>
+        <span class="range">–350.000</span>
+    </div>
+</div>
+    <ul>
+        <li>✔ Headline</li>
+        <li>✔ Deskripsi Produk</li>
+        <li>✔ Keunggulan Produk</li>
+        <li>✔ CTA</li>
+        <li>✔ Revisi 2x</li>
+    </ul>
+    <div class="btn-group">
+        <button class="btn preview" onclick="preview('https://drvx.net/landing-page-paket-2')">Preview</button>
+        <button class="btn pesan" onclick="pesan()">Pesan</button>
+    </div>
+</div>
+
+<div class="card best" data-aos="fade-up" data-aos-delay="200">
+    <span class="badge">Best Seller ⭐</span>
+    <h3>Paket Standar</h3>
+<div class="price-box">
+    <span class="from">Mulai dari</span>
+    <div class="price">
+        <span class="currency">Rp</span>
+        <span class="amount">350.000</span>
+        <span class="range">–450.000</span>
+    </div>
+</div>
+    <ul>
+        <li>✔ Headline</li>
+        <li>✔ Deskripsi Produk</li>
+        <li>✔ Keunggulan Produk</li>
+        <li>✔ Contoh Produk / Tampilan</li>
+        <li>✔ CTA</li>
+        <li>✔ Revisi 3x</li>
+    </ul>
+    <div class="btn-group">
+        <button class="btn preview" onclick="preview('https://drvx.net/landing-page-paket-3')">Preview</button>
+        <button class="btn pesan" onclick="pesan()">Pesan</button>
+    </div>
+</div>
+
+<div class="card" data-aos="fade-up">
+    <span class="badge">Premium</span>
+    <h3>Paket Premium</h3>
+<div class="price-box">
+    <span class="from">Mulai dari</span>
+    <div class="price">
+        <span class="currency">Rp</span>
+        <span class="amount">450.000</span>
+        <span class="range">–550.000</span>
+    </div>
+</div>
+    <ul>
+        <li>✔ Headline + Subheadline</li>
+        <li>✔ Deskripsi Produk</li>
+        <li>✔ Keunggulan Produk</li>
+        <li>✔ Galeri Produk</li>
+        <li>✔ Testimoni & Rating</li>
+        <li>✔ CTA</li>
+        <li>✔ Revisi Unlimited</li>
+    </ul>
+    <div class="btn-group">
+        <button class="btn preview" onclick="preview('https://drvx.net/landing-page-paket-4')">Preview</button>
+        <button class="btn pesan" onclick="pesan()">Pesan</button>
+    </div>
+</div>
+
+<div class="card" data-aos="fade-up">
+    <span class="badge">Eksklusif</span>
+    <h3>Paket Business</h3>
+<div class="price-box">
+    <span class="from">Mulai dari</span>
+    <div class="price">
+        <span class="currency">Rp</span>
+        <span class="amount">550.000</span>
+        <span class="range">–750.000</span>
+    </div>
+</div>
+    <ul>
+        <li>✔ Headline + Subheadline</li>
+        <li>✔ Deskripsi Produk</li>
+        <li>✔ Keunggulan Produk</li>
+        <li>✔ Galeri Produk</li>
+        <li>✔ Testimoni & Rating</li>
+        <li>✔ Promo/Bonus</li>
+        <li>✔ FAQ</li>
+        <li>✔ CTA</li>
+        <li>✔ Revisi Unlimited</li>
+    </ul>
+    <div class="btn-group">
+        <button class="btn preview" onclick="preview('https://drvx.net/landing-page-paket-5')">Preview</button>
+        <button class="btn pesan" onclick="pesan()">Pesan</button>
+    </div>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Diana Aprilia •XII-TKJ 1 Landing Page UMKM Kuliner
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration:900, once:true });
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const prices = document.querySelectorAll(".amount");
+
+    prices.forEach(price=>{
+        const target = parseInt(price.textContent.replace(/\./g,""));
+        let current = 0;
+        const step = target / 40;
+
+        const interval = setInterval(()=>{
+            current += step;
+            if(current >= target){
+                current = target;
+                clearInterval(interval);
+            }
+            price.textContent = Math.floor(current).toLocaleString("id-ID");
+        },25);
+    });
+});
+
+function preview(link){
+    window.location.href = link;
+}
+
+function pesan(){
+    window.open("https://wa.me/628xxxxxxxxx","_blank");
+}
+
+</script>
+
+</body>
+</html>
